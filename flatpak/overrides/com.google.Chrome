@@ -1,0 +1,14 @@
+# vim:ft=systemd
+
+[Context]
+filesystems=host;/run/udev:ro;
+devices=all;
+sockets=wayland;pulseaudio;session-bus;system-bus;
+
+[Session Bus Policy]
+org.freedesktop.Flatpak=talk
+
+[Environment]
+GTK_USE_PORTAL=1
+CHROME_OZONE_PLATFORM_HINT=wayland
+CHROME_FLAGS=--ozone-platform=wayland --ignore-gpu-blocklist --enable-gpu-rasterization --enable-zero-copy --enable-wayland-ime --enable-quic --enable-features=VaapiVideoDecodeLinuxGL,VaapiVideoEncoder,VaapiIgnoreDriverChecks,UseOzonePlatform,Vulkan,DefaultANGLEVulkan,VulkanFromANGLE,ParallelDownloading,TabAudioMuting,PictureInPictureMuteControl,DesktopGlowUp,ToolbarGlowUp,NewHorizontalPinnedTabStyling,TabGroupColorRefresh,TabGroupHome,TabGroupRibbon,TabGroupsFocusing,TabStripDeclutter,TabStripUnification,TabsFromOtherDevicesEnhancement,OrganizerPanelForeignTabs,SendTabToSelfEnhancedHandoff,SyncAccountSettings,EnableCastStreamingWithHiDPI,NtpShortcutsRedesign,DevtoolsPlusButton,DevtoolsProtocolMonitor

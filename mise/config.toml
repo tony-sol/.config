@@ -1,3 +1,6 @@
+[tool_alias]
+xytz = "github:xdagiz/xytz"
+
 [tools]
 # mise components
 fnox = "latest"
@@ -53,6 +56,7 @@ superfile = "latest"
 tree-sitter = "latest"
 ttyd = "latest"
 vivid = "latest"
+xytz = [{ version = "latest", depends = ["ffmpeg@latest", "yt-dlp@latest"] }]
 yq = "latest"
 yt-dlp = "latest"
 # container tools
@@ -67,10 +71,6 @@ kompose = "latest"
 kubectl = "latest"
 kustomize = "latest"
 minikube = "latest"
-
-[tools."github:xdagiz/xytz"]
-version = "latest"
-depends = ["ffmpeg@latest", "yt-dlp@latest"]
 
 [settings]
 # @see https://mise.jdx.dev/configuration/settings.html#auto_install
