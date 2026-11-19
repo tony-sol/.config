@@ -93,7 +93,7 @@ fi
 export TMUX_CONF="${XDG_CONFIG_HOME}/tmux/tmux.conf"
 # }}}
 # set vim/nvim initial script ==================================== {{{
-export VIMINIT='let $VIMINIT = has("nvim") ? "${XDG_CONFIG_HOME}/nvim/init.lua" : "${XDG_CONFIG_HOME}/vim/vimrc" | source $VIMINIT'
+export VIMINIT='let $_vimrc = has("nvim") ? "$XDG_CONFIG_HOME/nvim/init.lua" : "$XDG_CONFIG_HOME/vim/vimrc" | source $_vimrc'
 export MASON_BIN="${XDG_DATA_HOME}/nvim/mason/bin"
 # }}}
 # set wget configs =============================================== {{{
