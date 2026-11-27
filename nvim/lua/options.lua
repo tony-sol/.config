@@ -1,26 +1,47 @@
----@diagnostic disable: undefined-global
-local g            = vim.g
-local opt          = vim.opt
----@diagnostic enable: undefined-global
-local utils        = require('utils')
+-- @doc only vim.o here
 
--- Setup <leader> key
-g.mapleader         = '\\'
-g.maplocalleader    = '\\'
+---@diagnostic disable-next-line: undefined-global
+local opt          = vim.opt
 
 -- Appearance settings
-opt.background     = utils.appearance()
 opt.termguicolors  = true
 opt.cursorline     = true
 opt.cursorcolumn   = false
 opt.laststatus     = 3
+opt.winborder      = 'rounded'
+opt.wildoptions    = { 'pum', 'fuzzy' }
+opt.wildmode       = { 'noselect:lastused', 'full' }
+opt.cmdheight      = 0
 
 -- Fill chars
-opt.fillchars      = utils.defaultFillchars()
+opt.fillchars      = {
+	vert      = '│',
+	vertleft  = '┤',
+	vertright = '├',
+	verthoriz = '┼',
+	horiz     = '─',
+	horizup   = '┴',
+	horizdown = '┬',
+	foldopen  = '',
+	foldclose = '',
+	foldsep   = '│',
+	diff      = '-',
+	msgsep    = ' ',
+	eob       = '~',
+	lastline  = '@',
+	trunc     = '>',
+	truncrl   = '<',
+}
 
 -- List settings
 opt.list           = true
-opt.listchars      = utils.defaultListchars()
+opt.listchars      = {
+	eol   = '↴',
+	tab   = '󰌒 ',
+	space = '·',
+	trail = '-',
+	nbsp  = '+',
+}
 
 -- Indent settings
 opt.tabstop        = 4
@@ -28,6 +49,7 @@ opt.softtabstop    = 0
 opt.shiftwidth     = 4
 opt.smarttab       = true
 opt.smartindent    = true
+opt.breakindent    = true
 
 -- Scroll settings
 opt.scrolloff      = 10
@@ -41,7 +63,6 @@ opt.number         = true
 opt.numberwidth    = 1
 opt.foldcolumn     = 'auto:9'
 opt.signcolumn     = 'auto:1-9'
-opt.statuscolumn   = ''
 
 -- Fold settings
 opt.foldlevel      = 99
@@ -54,6 +75,7 @@ opt.splitbelow     = true
 opt.splitkeep      = 'screen'
 
 -- Search settings
+opt.ignorecase     = true
 opt.smartcase      = true
 opt.hlsearch       = true
 
@@ -62,6 +84,11 @@ opt.mouse          = 'a'
 opt.mousemodel     = 'popup_setpos'
 
 opt.updatetime     = 100
-opt.showmode       = false
+opt.showmode       = true
 
-opt.winborder      = 'rounded'
+opt.autoread       = true
+opt.autowrite      = false
+
+opt.autocomplete   = true
+opt.complete       = { '.', 'w', 'b', 'u', 't', 'F', 'o' }
+opt.completeopt    = { 'menuone', 'popup', 'noselect' }
