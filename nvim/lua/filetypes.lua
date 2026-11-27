@@ -1,38 +1,40 @@
-local M = {}
+-- @doc only vim.filetype here
 
-function M.init()
-	---@diagnostic disable-next-line: undefined-global
-	local filetype = vim.filetype
-
-	filetype.add {
-		pattern = {
-			-- homebrew brewfile
-			['[bB]rewfile']                  = 'ruby',
-			-- kubernetes config
-			['.*%/kube%/config']             = 'yaml',
-			['.*%/kube%/.*%.config']         = 'yaml',
-			-- terraform | tofu
-			['.*%.tfrc']                     = 'terraform',
-			['.*%.terraformrc']              = 'terraform',
-			['.*%/tofurc']                   = 'terraform',
-			-- json lock
-			['.*%.json%.lock']               = 'json',
-			-- vscode jsonc
-			['.*%.code%-workspace']          = 'jsonc',
-			['.*%/.vscode%/.*%.json']        = 'jsonc',
-			-- podman machine ignition
-			['.*%.ign']                      = 'json',
-			-- vial layout
-			['.*%.vil']                      = 'json',
-			-- ssh config
-			-- @todo optimize
-			['.*%/.*%.?ssh%.config']         = 'sshconfig',
-			['.*%/.*%.?ssh%/config']         = 'sshconfig',
-			['.*%/.*%.?ssh%/.*%.config']     = 'sshconfig',
-			['.*%/.*%.?ssh%/.*%/config']     = 'sshconfig',
-			['.*%/.*%.?ssh%/.*%/.*%.config'] = 'sshconfig',
-		},
-	}
-end
-
-return M
+---@diagnostic disable-next-line: undefined-global
+vim.filetype.add {
+	extension = {
+		-- terraform | tofu
+		['tfrc']           = 'terraform',
+		['terraformrc']    = 'terraform',
+		-- vscode jsonc
+		['code-workspace'] = 'jsonc',
+		-- podman machine ignition
+		['ign']            = 'json',
+		-- vial layout
+		['vil']            = 'json',
+	},
+	filename = {
+		-- homebrew brewfile
+		['Brewfile']     = 'ruby',
+		['brewfile']     = 'ruby',
+		-- tofu
+		['tofurc']       = 'terraform',
+		['.tofurc']      = 'terraform',
+		-- terraform
+		['terraformrc']  = 'terraform',
+		['.terraformrc'] = 'terraform',
+	},
+	pattern = {
+		-- kubernetes config
+		['.*/%.?kube/config']         = 'yaml',
+		['.*/%.?kube/.*[%./]config']  = 'yaml',
+		-- json lock
+		['.*%.json%.lock']            = 'json',
+		-- vscode jsonc
+		['.*/%.vscode/.*%.json']      = 'jsonc',
+		-- ssh config
+		['.*/.*%.?ssh%.config']       = 'sshconfig',
+		['.*/.*%.?ssh/.*[%./]config'] = 'sshconfig',
+		['.*/.*%.?ssh/config']        = 'sshconfig',
+	},
+}

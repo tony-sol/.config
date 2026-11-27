@@ -1,48 +1,44 @@
-require('options')
-
 ---@diagnostic disable: undefined-global
-local cmd    = vim.cmd
-local fn     = vim.fn
-local loader = vim.loader
-local loop   = vim.loop
-local opt    = vim.opt
----@diagnostic enable: undefined-global
-local utils  = require('utils')
+vim.loader.enable()
 
-loader.enable()
-local lazypath = fn.stdpath('data') .. '/lazy/lazy.nvim'
-if not loop.fs_stat(lazypath) then
-	fn.system({
+require('globals')
+require('options')
+require('filetypes')
+require('diagnostics')
+require('vim._core.ui2').enable {
+	enable = true,
+}
+
+local lazypath = vim.fn.stdpath('data') .. '/lazy/lazy.nvim'
+
+if not vim.uv.fs_stat(lazypath) then
+	vim.fn.system {
 		'git',
 		'clone',
 		'--filter=blob:none',
 		'--single-branch',
 		'https://github.com/folke/lazy.nvim.git',
 		lazypath
-	})
+	}
 end
-opt.runtimepath:prepend(lazypath)
 
-local colorscheme = 'tokyonight'
+vim.opt.runtimepath:prepend(lazypath)
+---@diagnostic enable: undefined-global
 
+local utils = require('utils')
 require('lazy').setup('plugins', {
 	defaults = {
 		lazy = false,
 	},
-	install  = {
-		colorscheme = { colorscheme },
-	},
 	ui       = {
-		border = 'rounded',
-		size   = utils.defaultModalSize(),
+		---@todo remove after https://github.com/folke/lazy.nvim/issues/1951
+		---@diagnostic disable-next-line: undefined-global
+		border = vim.o.winborder,
+		size   = utils.modalSize,
 	},
 	diff     = {
 		cmd = 'diffview.nvim',
 	},
 })
 
-cmd.colorscheme(colorscheme)
-
-require('handlers').init()
-require('filetypes').init()
-require('keymaps').init()
+require('autocmds')
