@@ -1,99 +1,39 @@
 local M = {}
 
----@return 'dark' | 'light'
-function M.appearance()
-	---@diagnostic disable-next-line: undefined-global
-	local style, os_uname = 'Dark', vim.loop.os_uname()
-	if os_uname.sysname == 'Darwin' then
-		---@diagnostic disable-next-line: undefined-global
-		style = vim.fn.system({ 'defaults', 'read', '-g', 'AppleInterfaceStyle' }):find(style) and style or 'Light'
-	end
-	return string.lower(style)
-end
-
----@return {width: number, height: number}
-function M.defaultModalSize()
-	return {
-		width  = 0.6,
-		height = 0.8,
-	}
-end
+---@type {width: number, height: number}
+M.modalSize = {
+	width  = 0.6,
+	height = 0.8,
+}
 
 ---@return number
 function M.defaultSidebarSize()
 	---@diagnostic disable-next-line: undefined-global
-	local fifth = math.floor(M.getWidth() / 5)
+	local fifth = math.floor(vim.opt.columns:get() / 5)
 	return fifth < 20 and 20 or (fifth > 40 and 40 or fifth)
 end
 
----@return {wbr: string, vert: string, vertleft: string, vertright: string, verthoriz: string, horiz: string, horizup: string, horizdown: string, foldopen: string, foldclose: string, foldsep: string, diff: string, msgsep: string, eob: string, lastline: string}
-function M.defaultFillchars()
-	return {
-		wbr       = ' ',
-		vert      = '│',
-		vertleft  = '┤',
-		vertright = '├',
-		verthoriz = '┼',
-		horiz     = '─',
-		horizup   = '┴',
-		horizdown = '┬',
-		foldopen  = '',
-		foldclose = '',
-		foldsep   = '│',
-		diff      = '-',
-		msgsep    = ' ',
-		eob       = '~',
-		lastline  = '@',
-	}
-end
-
----@return {arrow: {up: string, right: string, down: string, left: string}, arrow_ext: {topright: string, bottomright: string, bottomleft: string, topleft: string}, corner: {upright: string, upleft: string, downright: string, downleft: string}, dashed:{vert: string, horiz: string}, top: string, bottom: string}
-function M.specialChars()
-	return {
-		arrow     = {
-			up    = '󰁝',
-			right = '󰁔',
-			down  = '󰁅',
-			left  = '󰁍',
-		},
-		arrow_ext = {
-			topright    = '󰁜',
-			bottomright = '󰁃',
-			bottomleft  = '󰁂',
-			topleft     = '󰁛',
-		},
-		corner    = {
-			upright   = '╰', -- '└'
-			upleft    = '╯', -- '┘'
-			downright = '╭', -- '┌'
-			downleft  = '╮', -- '┐'
-		},
-		dashed    = {
-			vert  = '┆',
-			horiz = '┄',
-		},
-		top       = '‾',
-		bottom    = '_',
-	}
-end
-
----@return {tab: string, trail: string, nbsp: string, space: string, eol:string}
-function M.defaultListchars()
-	return {
-		tab   = '󰌒 ',
-		trail = '-',
-		nbsp  = '+',
-		space = '·',
-		eol   = '↴',
-	}
-end
-
----@param table1 table
----@param table2 table
+---@param t1 table
+---@param t2 table
 ---@return table
-function M.merge(table1, table2)
+function M.merge(t1, t2)
 	---@diagnostic disable-next-line: undefined-global
-	return vim.tbl_deep_extend('force', table1, table2)
+	return vim.tbl_deep_extend('force', t1, t2)
+end
+
+---@param t table
+---@return table
+function M.to_list(t)
+	---@diagnostic disable-next-line: undefined-global
+	return vim.tbl_values(t)
+end
+
+---@param t table
+---@param value any
+---@return boolean
+function M.in_list(t, value)
+	---@diagnostic disable-next-line: undefined-global
+	return vim.list_contains(t, value)
 end
 
 ---@param data table
@@ -101,23 +41,37 @@ end
 ---@return table
 function M.push(data, ...)
 	---@diagnostic disable-next-line: undefined-global
-	local copy = vim.deepcopy(data)
+	local copy = M.clone(data)
 	for _, value in pairs({ ... }) do
 		table.insert(copy, value)
 	end
 	return copy
 end
 
----@return number
-function M.getWidth()
+---@param t table
+---@return table
+function M.clone(t)
 	---@diagnostic disable-next-line: undefined-global
-	return vim.api.nvim_get_option('columns')
+	return vim.deepcopy(t)
 end
 
----@return number
-function M.getHeight()
-	---@diagnostic disable-next-line: undefined-global
-	return vim.api.nvim_get_option('lines')
+---@param mod string
+---@param func string
+---@param ... any
+---@return function
+function M.lazy_call(mod, func, ...)
+	---@diagnostic disable-next-line: deprecated
+	local unpack = table.unpack or unpack
+	-- local args   = { ... } -- table.pack(...)
+	local args = { n = select('#', ...), ... }
+	return function()
+		-- require(mod)[func](unpack(args))
+		local target = require(mod)
+		for part in func:gmatch('[^.]+') do
+			target = target[part]
+		end
+		target(unpack(args, 1, args.n))
+	end
 end
 
 return M
